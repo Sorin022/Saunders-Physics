@@ -26,6 +26,11 @@
       margin: 0;
       font-size: 2em;
     }
+    .hint {
+      text-align: center;
+      color: #555;
+      margin: 25px 15px 0;
+    }
     .container {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -33,6 +38,7 @@
       padding: 30px;
       max-width: 1200px;
       margin: auto;
+      align-items: start;
     }
     .card {
       background-color: #fff;
@@ -41,15 +47,51 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
     .card h3 {
       margin: 0 0 10px 0;
     }
-    .card p {
-      font-size: 0.9em;
+    details.card {
+      transition: box-shadow 0.2s ease;
+    }
+    details.card:hover,
+    details.card[open] {
+      box-shadow: 0 4px 16px rgba(6,108,210,0.25);
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .years {
+      font-size: 0.85em;
+      color: #066cd2;
+      font-weight: 600;
+    }
+    .years::after {
+      content: " \25BE";
+    }
+    details[open] .years::after {
+      content: " \25B4";
+    }
+    .options {
+      border-top: 1px solid #e5e5e5;
+      margin-top: 12px;
+    }
+    .year {
+      display: flex;
+      flex-direction: column;
+      margin-top: 12px;
+    }
+    .year h4 {
+      margin: 0 0 6px 0;
+      font-size: 0.95em;
       color: #555;
-      flex-grow: 1;
+    }
+    .year .download-btn {
+      margin-top: 6px;
     }
     .download-btn {
       text-decoration: none;
@@ -64,6 +106,12 @@
     }
     .download-btn:hover {
       background-color: #2980b9;
+    }
+    .download-btn.key {
+      background-color: #7f8c8d;
+    }
+    .download-btn.key:hover {
+      background-color: #636e72;
     }
     @media (max-width: 600px) {
       .card {
@@ -95,157 +143,420 @@
     <h1>Joseph Zappia Saunders Physics</h1>
     <p>Assignments for Joseph Zappia's Physics Class</p>
   </header>
-  
+
+  <p class="hint">Click a topic to see the 2025 and 2026 versions.</p>
 
   <main class="container">
-    <div class="card">
-      <h3>Class Syllabus</h3>
-      <p></p>
-      <a href="docs/Physics Class Syllabus.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Class Syllabus</h3>
+        <span class="years">2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Physics Class Syllabus.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Units and Prefixes</h3>
-      <p></p>
-      <a href="docs/Units and Prefixes.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Physics Reference Table</h3>
+        <span class="years">2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Physics Ref Tables.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Scientific Notation</h3>
-      <p></p>
-      <a href="docs/Sci Notation.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Math Skills Review</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_01_Math_Skills.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_01_Math_Skills_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Math Skills REVIEW SHEET.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Trigonometery and Algebra</h3>
-      <p></p>
-      <a href="docs/Trig and Algebra.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Units and Prefixes</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_13_Units_and_Prefixes.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_13_Units_and_Prefixes_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Units and Prefixes.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Graphing & Percent Error</h3>
-      <p></p>
-      <a href="docs/Graphing.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Scientific Notation</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_14_Scientific_Notation_and_Measurement.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_14_Scientific_Notation_and_Measurement_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Sci Notation.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Math Skills Review</h3>
-      <p></p>
-      <a href="docs/Math Skills REVIEW SHEET.pdf" download class="download-btn">Download PDF</a>
-    </div>
-    
-    <div class="card">
-      <h3>Physics Refrence Table</h3>
-      <p></p>
-      <a href="docs/Physics Ref Tables.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Trigonometry and Algebra</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_15_Trig_and_Algebra.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_15_Trig_and_Algebra_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Trig and Algebra.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Lab 1 Motion & Template</h3>
-      <p></p>
-      <a href="docs/Lab1 and Template.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Graphing &amp; Percent Error</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_03_Graphing.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_03_Graphing_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Graphing.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Motion and Freefall</h3>
-      <p></p>
-      <a href="docs/Motion and Freefall.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Lab 1 Motion &amp; Graph Matching</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_02_Lab1_Graph_Matching.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_02_Lab1_Graph_Matching_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Lab1 and Template.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Projectile Motion and Vectors</h3>
-      <p></p>
-      <a href="docs/Projectile Motion and Vectors.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Motion and Freefall</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_04_Motion_and_Freefall.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_04_Motion_and_Freefall_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Motion and Freefall.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Force and Weight</h3>
-      <p></p>
-      <a href="docs/Forces and Weight.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Projectile Motion and Vectors</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_16_Projectile_Motion_and_Vectors.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_16_Projectile_Motion_and_Vectors_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Projectile Motion and Vectors.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Circular Motion and Gravity</h3>
-      <p></p>
-      <a href="docs/Circular Motion and Gravity.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Forces and Weight</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_05_Forces_and_Weight.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_05_Forces_and_Weight_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Forces and Weight.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Work and Power</h3>
-      <p></p>
-      <a href="docs/Work and Power.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Circular Motion and Gravity</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_06_Circular_Motion_and_Gravity.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_06_Circular_Motion_and_Gravity_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Circular Motion and Gravity.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Potential, Kinetic and Elastic Energies</h3>
-      <p></p>
-      <a href="docs/PE KE and Elastic Energies.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Work and Power</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_17_Work_and_Power.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_17_Work_and_Power_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Work and Power.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Conservation of Energy</h3>
-      <p></p>
-      <a href="docs/Conservation of Energy Relationship.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Potential, Kinetic and Elastic Energies</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_18_PE_KE_and_Elastic_Energy.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_18_PE_KE_and_Elastic_Energy_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/PE KE and Elastic Energies.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Electrostatics</h3>
-      <p></p>
-      <a href="docs/ElectroStatics.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Conservation of Energy</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_07_Conservation_of_Energy.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_07_Conservation_of_Energy_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Conservation of Energy Relationship.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Electric Currents</h3>
-      <p></p>
-      <a href="docs/electric current.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Electrostatics</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_08_ElectroStatics.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_08_ElectroStatics_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/ElectroStatics.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Intro to Waves</h3>
-      <p></p>
-      <a href="docs/Intro to Waves.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Electric Currents</h3>
+        <span class="years">2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/electric current.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Wave Phenomena and Doppler</h3>
-      <p></p>
-      <a href="docs/Wave Phenom and Doppler.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Intro to Waves</h3>
+        <span class="years">2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Intro to Waves.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Light and Refraction</h3>
-      <p></p>
-      <a href="docs/Light and Refraction.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Wave Phenomena and Doppler</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_19_Wave_Phenomena_and_Doppler.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_19_Wave_Phenomena_and_Doppler_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Wave Phenom and Doppler.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Wave and Light Assessment</h3>
-      <p></p>
-      <a href="docs/Wave and Light Assessment.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Light and Refraction</h3>
+        <span class="years">2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Light and Refraction.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Duality and Models of the Atom</h3>
-      <p></p>
-      <a href="docs/Duality and Models of the Atom.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Waves and Light Practice</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_20_Waves_and_Light_Practice.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_20_Waves_and_Light_Practice_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Wave and Light Assessment.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Nucleus Mass and Energy</h3>
-      <p></p>
-      <a href="docs/Nucleus Mass and Energy.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Duality and Models of the Atom</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_09_Duality_and_Models_of_the_Atom.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_09_Duality_and_Models_of_the_Atom_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Duality and Models of the Atom.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
-    <div class="card">
-      <h3>Standard Model and Matter</h3>
-      <p></p>
-      <a href="docs/Standard Model and Matter.pdf" download class="download-btn">Download PDF</a>
-    </div>
+    <details class="card">
+      <summary>
+        <h3>Nucleus Mass and Energy</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_10_Nucleus_Mass_and_Energy.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_10_Nucleus_Mass_and_Energy_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Nucleus Mass and Energy.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <h3>Standard Model and Matter</h3>
+        <span class="years">2026 &middot; 2025</span>
+      </summary>
+      <div class="options">
+        <div class="year">
+          <h4>2026</h4>
+          <a href="docs-2026/Physics_Review_Sheet_21_Standard_Model_and_Matter.docx" download class="download-btn">Review Sheet</a>
+          <a href="docs-2026/Physics_Review_Sheet_21_Standard_Model_and_Matter_ANSWER_KEY.docx" download class="download-btn key">Answer Key</a>
+        </div>
+        <div class="year">
+          <h4>2025</h4>
+          <a href="docs-2025/Standard Model and Matter.pdf" download class="download-btn">Download PDF</a>
+        </div>
+      </div>
+    </details>
 
     <div class="card">
       <h3>Physics Regents Review Final</h3>
-      <p></p>
-      <a href="https://www.youtube.com/watch?v=bm_gy5l0svk" download class="download-btn">Youtube</a>
+      <a href="https://www.youtube.com/watch?v=bm_gy5l0svk" class="download-btn">YouTube</a>
     </div>
 
   </main>
