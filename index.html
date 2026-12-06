@@ -108,7 +108,11 @@
       background-color: #2980b9;
     }
     .download-btn.key {
+      display: none;
       background-color: #7f8c8d;
+    }
+    body.show-answers .download-btn.key {
+      display: inline-block;
     }
     .download-btn.key:hover {
       background-color: #636e72;
@@ -560,5 +564,11 @@
     </div>
 
   </main>
+  <script>
+    // Answer keys are hidden unless the page is opened with ?answers in the URL
+    if (new URLSearchParams(location.search).has('answers')) {
+      document.body.classList.add('show-answers');
+    }
+  </script>
 </body>
 </html>
